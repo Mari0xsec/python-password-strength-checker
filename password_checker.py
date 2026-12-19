@@ -1,29 +1,32 @@
 
-def check_password(password):
-    score = 0
+import re
 
-    if len(password) >= 12:
-        score += 1
+print("=== PASSWORD STRENGTH CHECKER ===")
 
-    if any(char.isupper() for char in password):
-        score += 1
+password = input("Enter a password to test: ")
 
-    if any(char.islower() for char in password):
-        score += 1
+score = 0
 
-    if any(char.isdigit() for char in password):
-        score += 1
+if len(password) >= 12:
+    score += 1
 
-    if any(not char.isalnum() for char in password):
-        score += 1
+if re.search(r"[A-Z]", password):
+    score += 1
 
-    if score <= 2:
-        return "Weak"
-    elif score <= 4:
-        return "Moderate"
-    else:
-        return "Strong"
+if re.search(r"[a-z]", password):
+    score += 1
 
+if re.search(r"[0-9]", password):
+    score += 1
 
-test_password = input("Enter a fictional test password: ")
-print("Password strength:", check_password(test_password))
+if re.search(r"[^A-Za-z0-9]", password):
+    score += 1
+
+if score <= 2:
+    print("Password strength: WEAK")
+elif score <= 4:
+    print("Password strength: MODERATE")
+else:
+    print("Password strength: STRONG")
+
+print("Score:", score, "/ 5")
