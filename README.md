@@ -3,13 +3,13 @@ A beginner Python project that evaluates password strength using basic security 
 
 How to Run
 
-First download or clone this repository
+First download or clone this repository.
 
-Then make sure Python 3 is installed
+Then make sure Python 3 is installed.
 
-After open a terminal in the project folder
+After open a terminal in the project folder.
 
 Then Run:
    python password_checker.py
 
-And then enter a test password when prompted
+And then enter a test password when prompted.
